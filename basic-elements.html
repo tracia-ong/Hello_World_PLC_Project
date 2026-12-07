@@ -38,7 +38,48 @@
           <h2>Names and Bindings</h2>
           <p>Lecture 6</p>
 
-          <div class="coming-soon">
+          <div class="content-body">
+  <h3>1. Concept Explanation</h3>
+  <p>Names and Bindings refers to how identifiers (names) are associated with variables, data types, and memory locations. Binding time can be at compile-time (static) or runtime (dynamic). The scope determines where a name is visible, while lifetime is how long the variable exists in memory. In Spring Boot, we see both static bindings (JPA entity fields) and dynamic runtime bindings (Spring MVC parameter binding).</p>
+
+  <h3>2. Source Code from Spring PetClinic</h3>
+  <p><strong>File:</strong> OwnerController.java</p>
+  <pre><code>// Spring dynamically binds HTTP request parameters to the 'owner' object at runtime.
+public String processCreationForm(@Valid Owner owner, BindingResult result, RedirectAttributes redirectAttributes) {
+    if (result.hasErrors()) {
+        return "owners/createOrUpdateOwnerForm";
+    } else {
+        this.owners.save(owner); // 'owner' references an instance in memory
+        return "redirect:/owners/" + owner.getId();
+    }
+}</code></pre>
+
+  <h3>3. Alternatives Comparison</h3>
+  <ul>
+    <li><strong>Instance Variables vs. Local Variables:</strong> Use instance vars for object state (e.g., pets in Owner). Use local vars for temporary method calculations.</li>
+    <li><strong>Runtime vs. Static Binding:</strong> Use runtime binding for flexible user inputs (Spring @RequestParam). Use static for fixed data schemas (JPA @Entity).</li>
+  </ul>
+
+  <h3>4. Evaluation (4 Criteria)</h3>
+  <ul>
+    <li><strong>Readability:</strong> Local variables are highly readable as their scope is limited. Static fields can reduce readability because they can be modified from anywhere.</li>
+    <li><strong>Writability:</strong> Spring Boot makes runtime binding highly writable via annotations (@Valid Owner owner), saving developers from manually extracting form data.</li>
+    <li><strong>Reliability:</strong> Variables with limited scope (locals) are safer. Shared instance fields in controllers can cause concurrency bugs.</li>
+    <li><strong>Cost:</strong> Local variables have low memory cost (stack allocation). Dynamic runtime binding has a slight performance overhead but greatly reduces development time.</li>
+  </ul>
+
+  <h3>5. Pitfall</h3>
+  <pre><code>@RestController
+public class BadController {
+    private int requestCount = 0; // Pitfall: Shared instance field in Singleton
+    @GetMapping("/count")
+    public int count() {
+        requestCount++; // Not thread-safe!
+        return requestCount;
+    }
+}</code></pre>
+  <p><strong>Why it fails:</strong> Spring Controllers are Singletons by default. If multiple users hit /count at the same time, requestCount will be overwritten incorrectly due to a race condition. The lifetime of this variable is the entire application, which causes data pollution. <strong>Fix:</strong> Use a local variable or AtomicInteger.</p>
+</div>
             Content coming soon.
           </div>
         </div>
@@ -48,7 +89,44 @@
           <h2>Expressions and Assignment</h2>
           <p>Lecture 7</p>
 
-          <div class="coming-soon">
+          <div class="content-body">
+  <h3>1. Concept Explanation</h3>
+  <p>Expressions combine variables, literals, and operators to produce a value. Assignment binds the result of an expression to a variable. Java evaluates expressions using operator precedence (e.g., * before +) and associativity (right-to-left for assignment). Java also performs type conversion (widening/narrowing) automatically or explicitly.</p>
+
+  <h3>2. Source Code from Spring PetClinic</h3>
+  <p><strong>File:</strong> Owner.java</p>
+  <pre><code>// Non-trivial expression: method call, assignment, and object reference passing
+public void addPet(Pet pet) {
+    getPetsInternal().add(pet); // Method call expression
+    pet.setOwner(this);         // Assignment using the 'this' reference
+}</code></pre>
+  <p><em>Extra Snippet (Demonstrating type conversion and precedence):</em></p>
+  <pre><code>int visits = 5;
+int days = 2;
+double avgVisits = (double) visits / days + 1; 
+// Precedence: (double) visits is evaluated first, then divided by days, then + 1 is added.</code></pre>
+
+  <h3>3. Alternatives Comparison</h3>
+  <ul>
+    <li><strong>== vs .equals():</strong> Use == for primitive types (int, boolean). Use .equals() for object content comparison (String).</li>
+    <li><strong>&amp;&amp; vs &amp;:</strong> Use &amp;&amp; (short-circuit) for safety when the right side might throw an error. Use &amp; for non-short-circuit operations.</li>
+  </ul>
+
+  <h3>4. Evaluation (4 Criteria)</h3>
+  <ul>
+    <li><strong>Readability:</strong> Overusing complex nested expressions reduces readability. Using parentheses () explicitly improves clarity.</li>
+    <li><strong>Writability:</strong> Java provides compound assignments (+=, -=) making writing fast. However, implicit narrowing during compound assignment can confuse developers.</li>
+    <li><strong>Reliability:</strong> Type conversion can be a reliability risk. Implicit widening (int to double) is safe, but integer division (cutting off decimals) is a common logical error.</li>
+    <li><strong>Cost:</strong> Arithmetic operations are extremely low-cost. However, comparing strings with .equals() has a higher cost than == because it checks character by character.</li>
+  </ul>
+
+  <h3>5. Pitfall</h3>
+  <pre><code>int totalVisits = 5;
+int numberOfPets = 2;
+double average = totalVisits / numberOfPets; 
+// Expected: 2.5, Actual Result: 2.0</code></pre>
+  <p><strong>Why it fails:</strong> Because both operands (totalVisits and numberOfPets) are integers, Java performs integer division first, yielding 2, and then assigns it to double (converting to 2.0). <strong>Fix:</strong> Use (double) totalVisits / numberOfPets to force type conversion before the division.</p>
+</div>
             Content coming soon.
           </div>
         </div>
