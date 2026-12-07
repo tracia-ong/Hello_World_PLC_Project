@@ -80,8 +80,6 @@ public class BadController {
 }</code></pre>
   <p><strong>Why it fails:</strong> Spring Controllers are Singletons by default. If multiple users hit /count at the same time, requestCount will be overwritten incorrectly due to a race condition. The lifetime of this variable is the entire application, which causes data pollution. <strong>Fix:</strong> Use a local variable or AtomicInteger.</p>
 </div>
-            Content coming soon.
-          </div>
         </div>
 
         <div class="element-card" id="expressions">
@@ -127,8 +125,6 @@ double average = totalVisits / numberOfPets;
 // Expected: 2.5, Actual Result: 2.0</code></pre>
   <p><strong>Why it fails:</strong> Because both operands (totalVisits and numberOfPets) are integers, Java performs integer division first, yielding 2, and then assigns it to double (converting to 2.0). <strong>Fix:</strong> Use (double) totalVisits / numberOfPets to force type conversion before the division.</p>
 </div>
-            Content coming soon.
-          </div>
         </div>
 
         <div class="element-card" id="control-structures">
