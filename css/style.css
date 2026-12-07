@@ -1011,3 +1011,54 @@ figcaption {
 .source-card p {
   overflow-wrap: anywhere;
 }
+/* =========================================
+   Styles for Basic Elements Content
+   ========================================= */
+
+/* Increase line-height for better readability */
+.content-body {
+  line-height: 1.6;
+  color: #333;
+  margin-top: 20px;
+}
+
+/* Style for subheadings (e.g., 1. Concept Explanation) */
+.content-body h3 {
+  color: #2c3e50;
+  font-size: 1.2rem;
+  margin-top: 24px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #ffebd6; /* Add a subtle underline using the theme color */
+  padding-bottom: 4px;
+}
+
+/* Style for code blocks (Crucial for professional look) */
+.content-body pre {
+  background-color: #282c34; /* Dark background for code */
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto; /* Enable horizontal scrolling for long code */
+  margin: 15px 0;
+}
+
+/* Code text styling */
+.content-body code {
+  font-family: 'Courier New', Consolas, monospace;
+  color: #abb2bf; /* Light gray text for code */
+  font-size: 0.95rem;
+}
+
+/* Style for lists (Alternatives and Evaluation) */
+.content-body ul {
+  padding-left: 20px;
+  margin-bottom: 15px;
+}
+
+.content-body li {
+  margin-bottom: 8px;
+}
+
+/* Highlight bold text (e.g., Readability, Why it fails) */
+.content-body strong {
+  color: #e67e22; /* Use theme color for emphasis */
+}
