@@ -486,9 +486,107 @@ while (count <= 5) {
           <h2>Subprograms</h2>
           <p>Lecture 9</p>
 
-          <div class="coming-soon">
-            Content coming soon.
-          </div>
+          <div class="content-body">
+  <h3>1. Concept Explanation</h3>
+  <p>A subprogram is a named block of code that runs when it is called. The caller waits, the subprogram starts at its first statement, and control goes back to the caller when it finishes. In Java every subprogram is a method inside a class. A method that returns a value works as a function. A method declared as void works as a procedure.</p>
+  <p>The names in the method header are the formal parameters. The values given in the call are the actual parameters. Java always passes parameters by value. For a primitive type such as int, the number itself is copied. For an object, only the reference is copied, so the method and the caller still point to the same object.</p>
+
+  <h3>2. Source Code from Spring PetClinic</h3>
+  <p><strong>File:</strong> Owner.java, method getPet, lines 147 to 157</p>
+  <pre><code>public Pet getPet(String name, boolean ignoreNew) {
+    for (Pet pet : getPets()) {
+        String compName = pet.getName();
+        if (compName != null &amp;&amp; compName.equalsIgnoreCase(name)) {
+            if (!ignoreNew || !pet.isNew()) {
+                return pet;
+            }
+        }
+    }
+    return null;
+}</code></pre>
+  <p><strong>Called from:</strong> PetController.java, line 111. It checks if the owner already has a saved pet with the same name.</p>
+  <pre><code>if (StringUtils.hasText(pet.getName()) &amp;&amp; pet.isNew() &amp;&amp; owner.getPet(pet.getName(), true) != null) {
+    result.rejectValue("name", "duplicate", "already exists");
+}</code></pre>
+  <ul>
+    <li><strong>Formal parameters:</strong> name (String) and ignoreNew (boolean).</li>
+    <li><strong>Actual parameters:</strong> pet.getName() and true. They are matched by position, so the first one goes to name and the second one goes to ignoreNew.</li>
+    <li><strong>Return value:</strong> the Pet that was found, or null if there is no match.</li>
+    <li><strong>How the parameters are passed:</strong> both by value. ignoreNew gets a copy of true. name gets a copy of the reference to the String.</li>
+    <li><strong>Local variables:</strong> pet and compName are created on the stack when the method is called and are gone after it returns.</li>
+  </ul>
+
+  <h3>3. Alternatives Comparison</h3>
+
+  <h4>A. Primitive Parameter vs. Object Parameter</h4>
+  <pre><code>static void nextPage(int page) { page = page + 1; }
+static void setCity(Owner owner) { owner.setCity("Melaka"); }
+
+int page = 1;
+nextPage(page);      // page is still 1
+
+Owner owner = new Owner();
+owner.setCity("Johor");
+setCity(owner);      // owner.getCity() is now "Melaka"</code></pre>
+  <p>Use a primitive parameter when the method only needs to read a value. Use an object parameter when the method has to work on data that the caller also uses. PetClinic does this in owner.addPet(pet), where the same Pet object is added to the owner's list.</p>
+
+  <h4>B. Returning a Value vs. Changing the Object</h4>
+  <pre><code>static Owner createOwner() {          // function
+    Owner owner = new Owner();
+    owner.setCity("Melaka");
+    return owner;
+}
+
+static void setCity(Owner owner) {    // procedure
+    owner.setCity("Melaka");
+}</code></pre>
+  <p>Return a value when the method works out a new result, such as getPet. Use a void method when the purpose is to update an object that already exists, such as addPet.</p>
+
+  <h4>C. Overloading vs. Varargs</h4>
+  <pre><code>// Overloading: PetClinic has three getPet methods in Owner.java
+public Pet getPet(String name)
+public Pet getPet(Integer id)
+public Pet getPet(String name, boolean ignoreNew)
+
+// Varargs (extra snippet, not in PetClinic)
+static int total(int... fees) {
+    int sum = 0;
+    for (int fee : fees) {
+        sum += fee;
+    }
+    return sum;
+}
+total(30, 50);        // 80
+total(30, 50, 20);    // 100</code></pre>
+  <p>Use overloading when the same task needs different types of input. Use varargs when the type is the same but the number of values can change.</p>
+
+  <h4>D. Named Method vs. Lambda</h4>
+  <pre><code>// OwnerController.java, lines 67 to 69 (message shortened)
+this.owners.findById(ownerId)
+    .orElseThrow(() -&gt; new IllegalArgumentException("Owner not found with id: " + ownerId));</code></pre>
+  <p>Use a named method when the code is long or is called in several places. Use a lambda when the code is short and is only passed to one other method. Here the lambda runs only if the owner is not found.</p>
+
+  <h3>4. Evaluation (4 Criteria)</h3>
+  <ul>
+    <li><strong>Readability:</strong> A clear method name explains the code, for example findPaginatedForOwnersLastName in OwnerController. However, Java has no keyword parameters, so in getPet(name, true) the reader has to open the method to know what true means.</li>
+    <li><strong>Writability:</strong> Overloading lets us use one name, getPet, to search by name or by id. Java has no default parameter values, so PetClinic needs an extra getPet(String name) method that only calls getPet(name, false).</li>
+    <li><strong>Reliability:</strong> The compiler checks the type and number of parameters, so getPet(true) does not compile. A method also cannot replace the caller's variable. The risk is that an object can be changed inside a method without the caller noticing, and getPet can return null, so the result must be checked.</li>
+    <li><strong>Cost:</strong> Passing an object is cheap because only the reference is copied. Each call uses some stack memory and time. getPet checks the pets one by one, so it takes longer when the owner has more pets.</li>
+  </ul>
+
+  <h3>5. Pitfall</h3>
+  <pre><code>static void replaceOwner(Owner owner) {
+    owner = new Owner();          // Pitfall: only changes the local copy
+    owner.setCity("Melaka");
+}
+
+Owner owner = new Owner();
+owner.setCity("Johor");
+replaceOwner(owner);
+System.out.println(owner.getCity());
+// Expected: Melaka, Actual Result: Johor</code></pre>
+  <p><strong>Why it fails:</strong> The parameter owner is a copy of the caller's reference. Assigning a new object to it makes only the copy point to the new Owner. The caller's variable still points to the old one. This is different from setCity in part 3A, which changes the object itself. <strong>Fix:</strong> Return the new object and assign it in the caller, for example owner = createOwner().</p>
+</div>
         </div>
 
       </div>

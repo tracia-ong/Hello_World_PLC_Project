@@ -40,12 +40,12 @@
             B.3 - BY TEO RUI ZE
           </span>
 
-          <h2>Planned Sample Applications</h2>
+          <h2>Sample Applications</h2>
 
           <p>
-            These are the three sample applications we plan to look at.
-            We will most likely use Spring PetClinic since it is the
-            official Spring Boot sample and has most of the features we need.
+            We looked at three sample applications and chose Spring PetClinic.
+            It is the official Spring Boot sample and it has a database,
+            form validation and error handling.
           </p>
         </div>
 
@@ -69,7 +69,7 @@
 
             <p><strong>Spring Boot main class:</strong> src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java</p>
 
-            <span class="status-tag">Main choice</span>
+            <span class="status-tag">Our choice</span>
           </div>
 
           <div class="source-card">
@@ -90,7 +90,7 @@
 
             <p><strong>Spring Boot main class:</strong> src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java</p>
 
-            <span class="status-tag">Planned</span>
+            <span class="status-tag">Not used</span>
           </div>
 
           <div class="source-card">
@@ -111,7 +111,7 @@
 
             <p><strong>Spring Boot main class:</strong> src/main/java/io/spring/RealWorldApplication.java</p>
 
-            <span class="status-tag">Planned</span>
+            <span class="status-tag">Not used</span>
           </div>
 
         </div>
@@ -124,26 +124,149 @@
 
         <div class="section-heading">
           <h2>Application Demonstration</h2>
-          <p>...</p>
+          <p>
+            We ran Spring PetClinic on our own computer with Java 17.
+            It is a website for a pet clinic that keeps records of owners,
+            pets, visits and veterinarians.
+          </p>
         </div>
 
-        <div class="research-grid">
+        <div class="element-card" id="system-functionalities">
+          <h2>System Functionalities</h2>
 
-          <div class="research-card">
-            <h3>System Functionalities</h3>
-            <p>Content coming soon.</p>
+          <div class="content-body">
+            <p>The source code files are in src/main/java/org/springframework/samples/petclinic.</p>
+
+            <div class="table-scroll">
+            <table class="function-table">
+              <thead>
+                <tr><th>Function</th><th>What the user does</th><th>What the system does</th><th>Source code</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Home page</strong></td><td>Opens the website.</td><td>Shows the welcome page and the menu.</td><td>WelcomeController</td></tr>
+                <tr><td><strong>Find owner</strong></td><td>Types a last name, or leaves it empty.</td><td>Searches the database. Goes to the owner page if there is one match, or shows a list if there are more.</td><td>OwnerController, processFindForm</td></tr>
+                <tr><td><strong>Add or edit owner</strong></td><td>Fills in name, address, city and telephone.</td><td>Checks the form, then saves the owner.</td><td>OwnerController, processCreationForm and processUpdateOwnerForm</td></tr>
+                <tr><td><strong>Add or edit pet</strong></td><td>Fills in pet name, birth date and type.</td><td>Checks for an empty or duplicate name and a future birth date, then saves the pet.</td><td>PetController and PetValidator</td></tr>
+                <tr><td><strong>Add visit</strong></td><td>Chooses a date and types a description.</td><td>Checks that the date is in the future and the description is not empty, then saves the visit.</td><td>VisitController, processNewVisitForm</td></tr>
+                <tr><td><strong>List veterinarians</strong></td><td>Clicks Veterinarians.</td><td>Shows the vets and their specialties, five on each page.</td><td>VetController, showVetList</td></tr>
+                <tr><td><strong>Error page</strong></td><td>Clicks Error.</td><td>Throws an exception on purpose and shows the error page.</td><td>CrashController, triggerException</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3>How to Run</h3>
+            <pre><code>git clone https://github.com/spring-projects/spring-petclinic.git
+cd spring-petclinic
+./mvnw spring-boot:run</code></pre>
+            <p>Then open http://localhost:8080 in a browser. The application uses an H2 in-memory database with sample data, so there is no database to install. New records are lost when the application stops.</p>
           </div>
+        </div>
 
-          <div class="research-card">
-            <h3>System Flowchart</h3>
-            <p>Content coming soon.</p>
+        <div class="element-card" id="system-flowchart">
+          <h2>System Flowchart</h2>
+
+          <div class="content-body">
+            <p>The user starts at the home page and picks an item from the menu. There are three paths.</p>
+            <ul>
+              <li><strong>Find owners:</strong> The system searches by last name. No match shows a message on the same form, one match opens the owner page, and more than one match shows a list. From the owner page the user can edit the owner, add a pet or add a visit.</li>
+              <li><strong>Veterinarians:</strong> The system reads the vets and their specialties from the database and shows them in a table.</li>
+              <li><strong>Error:</strong> The system throws an exception to show how errors are handled.</li>
+            </ul>
+            <p>Every form is checked before it is saved. If the input is wrong, the user goes back to the same form. If it is correct, the record is saved and the owner page is shown again.</p>
+            <a href="assets/petclinic/flowchart.png" target="_blank" rel="noopener noreferrer">
+            <figure>
+              <img src="assets/petclinic/flowchart.png" alt="Flowchart of Spring PetClinic from Start to End" class="evidence-image" loading="lazy">
+              <figcaption>Figure 1: Flowchart of Spring PetClinic. Click to open it in full size.</figcaption>
+            </figure>
+            </a>
           </div>
+        </div>
 
-          <div class="research-card">
-            <h3>Application Output</h3>
-            <p>Content coming soon.</p>
+        <div class="element-card" id="application-output">
+          <h2>Application Output</h2>
+
+          <div class="content-body">
+            <p>These are our own screenshots from running the application.</p>
+
+            <h3>1. Home Page</h3>
+            <p>The home page shows a welcome message and the menu: Home, Find Owners, Veterinarians and Error.</p>
+            <figure>
+              <img src="assets/petclinic/home.png" alt="PetClinic home page" class="evidence-image" loading="lazy">
+              <figcaption>Figure 2: Home page</figcaption>
+            </figure>
+
+            <h3>2. Find Owner</h3>
+            <p>An empty search lists all owners with their address, city, telephone and pets. The list shows five owners on each page.</p>
+            <figure>
+              <img src="assets/petclinic/owners-list.png" alt="Table of five owners with page links" class="evidence-image" loading="lazy">
+              <figcaption>Figure 3: List of owners after an empty search</figcaption>
+            </figure>
+            <p>If nobody has that last name, the form shows "has not been found". We searched for Lim.</p>
+            <figure>
+              <img src="assets/petclinic/find-none.png" alt="Find Owners form with the message has not been found" class="evidence-image" loading="lazy">
+              <figcaption>Figure 4: Search with no result</figcaption>
+            </figure>
+            <p>If there is only one match, or if we click a name in the list, the owner page opens. It shows the owner's details, pets and visits.</p>
+            <figure>
+              <img src="assets/petclinic/owner-details.png" alt="Owner page of Eduardo Rodriquez with two dogs" class="evidence-image" loading="lazy">
+              <figcaption>Figure 5: Owner page with two pets</figcaption>
+            </figure>
+
+            <h3>3. Add or Edit Owner</h3>
+            <p>We left the last name empty and typed a five-digit telephone number. The owner was not saved, and the form shows the reason under each wrong field.</p>
+            <figure>
+              <img src="assets/petclinic/owner-error.png" alt="Owner form showing must not be blank and telephone must be a 10-digit number" class="evidence-image" loading="lazy">
+              <figcaption>Figure 6: Add owner form with two errors</figcaption>
+            </figure>
+            <p>With correct input, the new owner is saved and the owner page opens.</p>
+            <figure>
+              <img src="assets/petclinic/owner-new.png" alt="Owner page of the new owner Aiman Lee in Melaka" class="evidence-image" loading="lazy">
+              <figcaption>Figure 7: New owner saved</figcaption>
+            </figure>
+            <p>Edit Owner uses the same form. We changed the city from Melaka to Johor Bahru, and the owner page shows the new city.</p>
+            <figure>
+              <img src="assets/petclinic/owner-edit.png" alt="Owner page with the city Johor Bahru" class="evidence-image" loading="lazy">
+              <figcaption>Figure 8: Owner after the city is changed</figcaption>
+            </figure>
+
+            <h3>4. Add or Edit Pet</h3>
+            <p>A birth date in the future is rejected with "invalid date".</p>
+            <figure>
+              <img src="assets/petclinic/pet-error.png" alt="New Pet form showing invalid date" class="evidence-image" loading="lazy">
+              <figcaption>Figure 9: Add pet form with a wrong birth date</figcaption>
+            </figure>
+            <p>After the date is corrected, the pet is listed on the owner page.</p>
+            <figure>
+              <img src="assets/petclinic/pet-new.png" alt="Owner page with the new pet Milo" class="evidence-image" loading="lazy">
+              <figcaption>Figure 10: New pet saved</figcaption>
+            </figure>
+
+            <h3>5. Add Visit</h3>
+            <p>The visit date must be after today and the description cannot be empty. Both errors are shown here.</p>
+            <figure>
+              <img src="assets/petclinic/visit-error.png" alt="New Visit form showing visit date must be in the future and must not be blank" class="evidence-image" loading="lazy">
+              <figcaption>Figure 11: Add visit form with two errors</figcaption>
+            </figure>
+            <p>A correct visit is saved and listed next to the pet.</p>
+            <figure>
+              <img src="assets/petclinic/visit-new.png" alt="Owner page with the visit yearly vaccination" class="evidence-image" loading="lazy">
+              <figcaption>Figure 12: New visit saved</figcaption>
+            </figure>
+
+            <h3>6. List Veterinarians</h3>
+            <p>The page shows each vet with a list of specialties. A vet without any specialty shows "none".</p>
+            <figure>
+              <img src="assets/petclinic/vets.png" alt="Table of five veterinarians and specialties" class="evidence-image" loading="lazy">
+              <figcaption>Figure 13: List of veterinarians</figcaption>
+            </figure>
+
+            <h3>7. Error Page</h3>
+            <p>The Error menu makes the application throw an exception. The user sees a simple message and not the Java error.</p>
+            <figure>
+              <img src="assets/petclinic/error.png" alt="Error page with the message Something happened" class="evidence-image" loading="lazy">
+              <figcaption>Figure 14: Error page</figcaption>
+            </figure>
           </div>
-
         </div>
 
       </div>

@@ -1062,3 +1062,33 @@ figcaption {
 .content-body strong {
   color: #e67e22; /* Use theme color for emphasis */
 }
+
+/* =========================================
+   Sample application demonstration
+   ========================================= */
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.function-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.function-table th,
+.function-table td {
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #eee;
+}
+
+.function-table th {
+  background: var(--peach);
+}
+
+.content-body figure {
+  margin: 16px 0 30px;
+}
