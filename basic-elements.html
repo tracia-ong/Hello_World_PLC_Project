@@ -127,15 +127,359 @@ double average = totalVisits / numberOfPets;
 </div>
         </div>
 
-        <div class="element-card" id="control-structures">
-          <span class="element-number">03</span>
-          <h2>Control Structures</h2>
-          <p>Lecture 8</p>
+        
+<div class="element-card" id="control-structures">
+  <span class="element-number">03</span>
+  <h2>Control Structures</h2>
+  <p>Lecture 8</p>
 
-          <div class="coming-soon">
-            Content coming soon.
-          </div>
-        </div>
+  <div class="content-body">
+
+    <h3>1. Concept Explanation</h3>
+
+    <p>
+      Control structures determine the order in which statements
+      are executed in a program. They allow a program to make
+      decisions, repeat instructions, and control the flow of
+      execution based on certain conditions.
+    </p>
+
+    <p>Java control structures can be divided into two main categories:</p>
+
+    <ul>
+      <li><strong>Selection:</strong> Chooses between different execution paths based on conditions.</li>
+      <li><strong>Iteration:</strong> Repeats a statement or group of statements using loops.</li>
+    </ul>
+
+    <p>
+      A control structure combines a control statement with
+      the statements whose execution it controls.
+    </p>
+
+
+    <h3>2. Selection Statements</h3>
+
+    <p>
+      Selection statements allow a program to choose which
+      statements to execute depending on whether a condition
+      is true or false.
+    </p>
+
+    <h4>A. Two-Way Selection (if-else)</h4>
+
+    <p>
+      The if-else statement selects one of two execution paths.
+      If the condition is true, the if block executes.
+      Otherwise, the else block executes.
+    </p>
+
+    <pre><code>int score = 75;
+
+if (score >= 50) {
+    System.out.println("Pass");
+} else {
+    System.out.println("Fail");
+}</code></pre>
+
+    <p>
+      <strong>Output:</strong> Pass
+    </p>
+
+    <h4>B. Multiple-Way Selection (else-if)</h4>
+
+    <p>
+      An else-if chain allows a program to check multiple
+      conditions in sequence. The first condition that is
+      true will determine which block is executed.
+    </p>
+
+    <pre><code>int score = 85;
+
+if (score >= 80) {
+    System.out.println("Grade A");
+} else if (score >= 70) {
+    System.out.println("Grade B");
+} else if (score >= 50) {
+    System.out.println("Grade C");
+} else {
+    System.out.println("Fail");
+}</code></pre>
+
+    <p>
+      <strong>Output:</strong> Grade A
+    </p>
+
+    <h4>C. Multiple-Way Selection (switch)</h4>
+
+    <p>
+      The switch statement selects one execution path from
+      several alternatives based on the value of an expression.
+      The break statement prevents execution from continuing
+      into the next case.
+    </p>
+
+    <pre><code>int day = 2;
+
+switch (day) {
+    case 1:
+        System.out.println("Monday");
+        break;
+
+    case 2:
+        System.out.println("Tuesday");
+        break;
+
+    case 3:
+        System.out.println("Wednesday");
+        break;
+
+    default:
+        System.out.println("Invalid day");
+}</code></pre>
+
+    <p>
+      <strong>Output:</strong> Tuesday
+    </p>
+
+    <h4>D. Nested Selection</h4>
+
+    <p>
+      Nested selection occurs when one if statement is placed
+      inside another if statement. In Java, an else is associated
+      with the nearest preceding unmatched if.
+    </p>
+
+    <pre><code>int score = 85;
+boolean submitted = true;
+
+if (submitted) {
+    if (score >= 50) {
+        System.out.println("Assignment passed");
+    } else {
+        System.out.println("Assignment failed");
+    }
+} else {
+    System.out.println("Assignment not submitted");
+}</code></pre>
+
+    <p>
+      <strong>Output:</strong> Assignment passed
+    </p>
+
+
+    <h3>3. Iteration Statements</h3>
+
+    <p>
+      Iteration statements repeat a block of code while a
+      specified condition is satisfied or while elements
+      remain in a collection.
+    </p>
+
+    <h4>A. Counter-Controlled Loop (for)</h4>
+
+    <p>
+      A for loop is used when the number of repetitions is
+      known. It consists of three main parts: initialization,
+      condition, and update.
+    </p>
+
+    <pre><code>for (int i = 1; i <= 5; i++) {
+    System.out.println("Number: " + i);
+}</code></pre>
+
+    <p>
+      <strong>Output:</strong> Number: 1 to Number: 5
+    </p>
+
+    <h4>B. Logically Controlled Loop (while)</h4>
+
+    <p>
+      A while loop checks its condition before executing
+      the loop body. Therefore, the loop may execute zero
+      times if the condition is initially false.
+    </p>
+
+    <pre><code>int count = 1;
+
+while (count <= 3) {
+    System.out.println("Count: " + count);
+    count++;
+}</code></pre>
+
+    <p>
+      <strong>Output:</strong> Count: 1, Count: 2, Count: 3
+    </p>
+
+    <h4>C. Posttest Loop (do-while)</h4>
+
+    <p>
+      A do-while loop executes its body before checking
+      the condition. Therefore, the loop always executes
+      at least once.
+    </p>
+
+    <pre><code>int number = 1;
+
+do {
+    System.out.println("Number: " + number);
+    number++;
+} while (number <= 3);</code></pre>
+
+    <p>
+      <strong>Output:</strong> Number: 1, Number: 2, Number: 3
+    </p>
+
+    <h4>D. Data-Structure-Based Loop (Enhanced for)</h4>
+
+    <p>
+      The enhanced for loop is used to iterate through
+      each element in an array or collection without
+      manually managing an index.
+    </p>
+
+    <pre><code>String[] subjects = {
+    "Java",
+    "Database",
+    "Networking"
+};
+
+for (String subject : subjects) {
+    System.out.println(subject);
+}</code></pre>
+
+    <p>
+      <strong>Output:</strong> Java, Database, Networking
+    </p>
+
+
+    <h3>4. User-Located Loop Control</h3>
+
+    <p>
+      Java provides break and continue statements to
+      control loop execution from inside the loop body.
+    </p>
+
+    <h4>A. break Statement</h4>
+
+    <p>
+      The break statement immediately terminates the
+      nearest enclosing loop or switch statement.
+    </p>
+
+    <pre><code>for (int i = 1; i <= 5; i++) {
+    if (i == 3) {
+        break;
+    }
+    System.out.println(i);
+}</code></pre>
+
+    <p>
+      <strong>Output:</strong> 1, 2
+    </p>
+
+    <h4>B. continue Statement</h4>
+
+    <p>
+      The continue statement skips the remaining statements
+      in the current iteration and proceeds to the next
+      iteration of the loop.
+    </p>
+
+    <pre><code>for (int i = 1; i <= 5; i++) {
+    if (i == 3) {
+        continue;
+    }
+    System.out.println(i);
+}</code></pre>
+
+    <p>
+      <strong>Output:</strong> 1, 2, 4, 5
+    </p>
+
+
+    <h3>5. Comparison of Control Structures</h3>
+
+    <ul>
+      <li>
+        <strong>if-else:</strong> Suitable for making decisions
+        between two possible outcomes.
+      </li>
+      <li>
+        <strong>switch:</strong> Suitable for selecting one
+        option from multiple fixed values.
+      </li>
+      <li>
+        <strong>for:</strong> Suitable when the number of
+        repetitions is known.
+      </li>
+      <li>
+        <strong>while:</strong> Suitable when repetition depends
+        on a condition checked before execution.
+      </li>
+      <li>
+        <strong>do-while:</strong> Suitable when the statements
+        must execute at least once.
+      </li>
+      <li>
+        <strong>Enhanced for:</strong> Suitable for processing
+        every element in an array or collection.
+      </li>
+    </ul>
+
+
+    <h3>6. Evaluation and Common Pitfalls</h3>
+
+    <ul>
+      <li>
+        <strong>Readability:</strong> Proper indentation and
+        braces make selection statements and loops easier
+        to understand.
+      </li>
+      <li>
+        <strong>Reliability:</strong> Correct conditions and
+        loop termination prevent incorrect execution and
+        infinite loops.
+      </li>
+      <li>
+        <strong>Writability:</strong> Java provides different
+        control structures, allowing developers to express
+        program logic clearly.
+      </li>
+      <li>
+        <strong>Maintainability:</strong> Avoiding deeply
+        nested conditions and unnecessary loops makes
+        programs easier to modify.
+      </li>
+    </ul>
+
+    <h4>Common Pitfall: Infinite Loop</h4>
+
+    <pre><code>int count = 1;
+
+while (count <= 5) {
+    System.out.println(count);
+    // Missing count++ causes an infinite loop.
+}</code></pre>
+
+    <p>
+      <strong>Why it fails:</strong> The value of count never
+      changes, so the condition remains true forever.
+      <strong>Fix:</strong> Update the loop variable inside
+      the loop to ensure that the condition eventually
+      becomes false.
+    </p>
+
+    <h3>7. Key Takeaways</h3>
+
+    <ul>
+      <li>Selection statements control decisions and execution paths.</li>
+      <li>Iteration statements repeat instructions using loops.</li>
+      <li>break terminates a loop, while continue skips the current iteration.</li>
+      <li>Structured programming improves readability through clear entry and exit points.</li>
+    </ul>
+
+  </div>
+</div>
 
         <div class="element-card" id="subprograms">
           <span class="element-number">04</span>
