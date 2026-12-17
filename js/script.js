@@ -67,6 +67,11 @@ document.addEventListener("DOMContentLoaded", () => {
            class="${currentPage === 'sample-application' ? 'active' : ''}">
           Sample Application
         </a>
+        
+      <a href="short-training.html"
+         class="${currentPage === 'short-training' ? 'active' : ''}">
+        Short Training
+      </a>
 
         <a href="references.html"
            class="${currentPage === 'references' ? 'active' : ''}">
